@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="src/output.css">
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-black text-gray-100 font-sans">
+
+  <div id="container" class="w-[400px] rounded-xl bg-gray-800/70 backdrop-blur-md border border-gray-700 px-6 py-8 shadow-lg flex justify-center flex-col gap-6 transition-all duration-300 hover:shadow-2xl">
+
+    <h1 class="text-center text-2xl font-semibold text-green-400 tracking-wide">🔐 Password Generator</h1>
+
+    <div>
+      <input 
+        type="text" 
+        name="password" 
+        class="border border-gray-600 bg-gray-900 rounded-md px-3 py-2 w-full text-lg text-green-400 tracking-wide focus:outline-none focus:ring-2 focus:ring-green-500" 
+        id="password-container" 
+        value="a;sldkalk"
+        readonly
+      >
+    </div>
+
+    <div>
+      <label for="password-length" class="text-sm flex justify-between items-center mb-1">
+        <span>Password Length</span>
+        <span id="Current-Length" class="text-green-400 font-medium">(9)</span>
+      </label>
+      <input 
+        type="range" 
+        name="password-length" 
+        id="password-length" 
+        class="w-full accent-green-500 cursor-pointer"
+        min="0" 
+        max="60" 
+        value="6"
+      >
+    </div>
+
+    <div id="password-settings" class="grid grid-cols-2 text-sm gap-4">
+      <div class="flex items-center gap-2">
+        <input type="checkbox" name="uppercase" id="uppercase" checked class="accent-green-500">
+        <label for="uppercase">Uppercase (A-Z)</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" name="lowercase" id="lowercase" class="accent-green-500">
+        <label for="lowercase">Lowercase (a-z)</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" name="symbols" id="symbols" class="accent-green-500">
+        <label for="symbols">Symbols</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" name="numbers" id="numbers" checked class="accent-green-500">
+        <label for="numbers">Numbers (0-9)</label>
+      </div>
+    </div>
+
+    <div>
+      <button 
+        class="border border-green-600 bg-green-600 hover:bg-green-500 text-white w-full px-4 py-2 rounded-md uppercase tracking-wide font-medium transition-all duration-150 focus:ring-2 focus:ring-green-400 active:scale-95" 
+        id="generate"
+      >
+        Generate Password
+      </button>
+    </div>
+
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
